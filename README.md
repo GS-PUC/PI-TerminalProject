@@ -20,6 +20,8 @@ O projeto reúne diferentes funcionalidades acessíveis por meio de uma interfac
 | `clear` / `cls` | Limpa a tela do terminal. |
 | `caesar-encrypt` | Criptografa um texto utilizando a Cifra de César. |
 | `caesar-decrypt` | Descriptografa um texto utilizando a Cifra de César. |
+| `caesar-encrypt-file` | Criptografa um arquivo com base na Cifra de César. |
+| `caesar-decrypt-file` | Descriptografa um arquivo criptografado através da Cifra de César. |
 | `encrypt` | Criptografa um arquivo com senha utilizando a cifra XTEA. |
 | `decrypt` | Descriptografa um arquivo criptografado pelo `encrypt`. |
 
@@ -53,7 +55,7 @@ PI-TerminalProject/
 ├── ajuda.c          # Exibição das instruções de uso
 ├── catFunction.c    # Leitura e exibição de arquivos
 ├── cesarcifrar.c    # Criptografia e descriptografia de César
-├── cesararquivo.c   # Criptografia e descriptografia de César em arquivos
+├── cesararquivo.c   # Criptografia de arquivos com base na Cifra de César
 ├── criar.c          # Criação e escrita de arquivos
 ├── limpar.c         # Limpeza da tela do terminal (clear / cls)
 ├── ec.c             # Leitura e impressão de textos
