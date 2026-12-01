@@ -21,6 +21,9 @@ void help(void) {
     printf("cat\n");
     printf("  Exibe no terminal o conteudo de um arquivo.\n\n");
 
+    printf("clear (ou cls)\n");
+    printf("  Limpa a tela do terminal.\n\n");
+
     printf("caesar-encrypt\n");
     printf("  Cifra um texto utilizando a Cifra de Cesar.\n\n");
 
@@ -40,10 +43,10 @@ void help(void) {
     printf("  [WIP] Exibe o usuario atualmente autenticado.\n\n");
 
     printf("encrypt\n");
-    printf("  [WIP] Cifra um arquivo utilizando uma cifra selecionada.\n\n");
+    printf("  Cifra um arquivo com senha utilizando a cifra XTEA.\n\n");
 
     printf("decrypt\n");
-    printf("  [WIP] Decifra um arquivo utilizando uma cifra selecionada.\n\n");
+    printf("  Decifra um arquivo cifrado pelo comando encrypt.\n\n");
 
     printf("==========================================\n\n");
 

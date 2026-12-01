@@ -17,8 +17,11 @@ O projeto reúne diferentes funcionalidades acessíveis por meio de uma interfac
 | `ec` | Lê e imprime um texto no terminal. |
 | `create` | Cria um arquivo e permite inserir seu conteúdo. |
 | `cat` | Exibe no terminal o conteúdo de um arquivo. |
+| `clear` / `cls` | Limpa a tela do terminal. |
 | `caesar-encrypt` | Criptografa um texto utilizando a Cifra de César. |
 | `caesar-decrypt` | Descriptografa um texto utilizando a Cifra de César. |
+| `encrypt` | Criptografa um arquivo com senha utilizando a cifra XTEA. |
+| `decrypt` | Descriptografa um arquivo criptografado pelo `encrypt`. |
 
 ### Funcionalidades planejadas
 
@@ -28,8 +31,6 @@ As seguintes funcionalidades também estão previstas no projeto, mas ainda não
 - `login`: autenticação de usuários.
 - `logout`: encerramento da sessão.
 - `whoami`: identificação do usuário autenticado.
-- `encrypt`: criptografia de arquivos ou textos.
-- `decrypt`: descriptografia de arquivos ou textos.
 
 ## Tecnologias utilizadas
 
@@ -38,6 +39,8 @@ As seguintes funcionalidades também estão previstas no projeto, mas ainda não
 - **stdlib.h:** funções auxiliares e gerenciamento do programa.
 - **string.h:** manipulação de strings.
 - **ctype.h:** classificação e manipulação de caracteres.
+- **stdint.h:** tipos inteiros de tamanho fixo (usados na XTEA).
+- **time.h:** geração do nonce aleatório.
 
 ## Estrutura do projeto
 
@@ -49,7 +52,9 @@ PI-TerminalProject/
 ├── catFunction.c    # Leitura e exibição de arquivos
 ├── cesarcifrar.c    # Criptografia e descriptografia de César
 ├── criar.c          # Criação e escrita de arquivos
+├── limpar.c         # Limpeza da tela do terminal (clear / cls)
 ├── ec.c             # Leitura e impressão de textos
+├── xtea.c           # Criptografia simétrica XTEA (modo CTR) para arquivos
 │
 └── README.md        # Documentação do projeto
 ```
@@ -67,6 +72,17 @@ O projeto permite:
 - Trabalhar com letras maiúsculas e minúsculas.
 - Aceitar chaves negativas.
 
+## Criptografia simétrica: XTEA
+
+Os comandos `encrypt` e `decrypt` cifram e decifram arquivos com uma senha, usando a **XTEA**, uma cifra de bloco simétrica (blocos de 64 bits, chave de 128 bits, 32 rodadas) em **modo CTR**.
+
+- Simétrica: a mesma senha cifra e decifra.
+- No modo CTR a XTEA gera uma sequência de bytes que sofre XOR com os dados, então a mesma operação cifra e decifra e não é necessário padding.
+- Um *nonce* aleatório de 8 bytes é gravado no início do arquivo, então o mesmo arquivo cifrado duas vezes com a mesma senha gera resultados diferentes.
+- Um marcador de verificação permite detectar senha incorreta.
+- Formato do arquivo: `"XTE1"` + nonce (8 bytes) + dados cifrados.
+- Limitações (projeto acadêmico): a senha é transformada em chave com um hash simples (FNV-1a) e o nonce usa `rand()`, que não é criptograficamente seguro.
+
 ## Manipulação de arquivos
 
 O projeto também disponibiliza operações básicas com arquivos:
@@ -83,7 +99,6 @@ Embora algumas funcionalidades já estejam implementadas, outras ainda precisam 
 Os próximos passos incluem:
 
 - Finalizar os comandos de autenticação.
-- Implementar as operações gerais de criptografia e descriptografia.
 - Corrigir inconsistências entre os comandos e suas respectivas funções.
 - Melhorar o tratamento de erros e entradas do usuário.
 - Aprimorar a organização e a documentação do código.
