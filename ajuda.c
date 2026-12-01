@@ -30,6 +30,12 @@ void help(void) {
     printf("caesar-decrypt\n");
     printf("  Decifra um texto utilizando a Cifra de Cesar.\n\n");
 
+    printf("caesar-encrypt-file\n");
+    printf("  Cifra um arquivo de texto utilizando a Cifra de Cesar.\n\n");
+
+    printf("caesar-decrypt-file\n");
+    printf("  Decifra um arquivo de texto cifrado pela Cifra de Cesar.\n\n");
+
     printf("register\n");
     printf("  [WIP] Realiza o cadastro de um usuario.\n\n");
 

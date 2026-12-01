@@ -9,6 +9,7 @@
 #include "catFunction.c"
 #include "xtea.c"
 #include "limpar.c"
+#include "cesararquivo.c"
 
 int main() {
 
@@ -73,6 +74,14 @@ int main() {
 
             CaesarDecrypt();
 
+        } else if (strcmp(command, "caesar-encrypt-file") == 0) {
+
+            CaesarEncryptFile();
+
+        } else if (strcmp(command, "caesar-decrypt-file") == 0) {
+
+            CaesarDecryptFile();
+        
         } else if (strcmp(command, "register") == 0) {
 
             printf("Comando ainda nao implementado.\n");
