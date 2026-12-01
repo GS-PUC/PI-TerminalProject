@@ -7,6 +7,8 @@
 #include "ec.c"
 #include "ajuda.c"
 #include "catFunction.c"
+#include "xtea.c"
+#include "limpar.c"
 
 int main() {
 
@@ -59,6 +61,10 @@ int main() {
 
             catFunction();
 
+        } else if (strcmp(command, "clear") == 0 || strcmp(command, "cls") == 0) {
+
+            limpar();
+
         } else if (strcmp(command, "caesar-encrypt") == 0) {
 
             CaesarEncrypt();
@@ -85,11 +91,11 @@ int main() {
 
         } else if (strcmp(command, "encrypt") == 0) {
 
-            printf("Comando ainda nao implementado.\n");
+            XteaEncrypt();
 
         } else if (strcmp(command, "decrypt") == 0) {
 
-            printf("Comando ainda nao implementado.\n");
+            XteaDecrypt();
 
         } else {
 
