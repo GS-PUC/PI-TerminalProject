@@ -41,6 +41,8 @@ As seguintes funcionalidades também estão previstas no projeto, mas ainda não
 - **ctype.h:** classificação e manipulação de caracteres.
 - **stdint.h:** tipos inteiros de tamanho fixo (usados na XTEA).
 - **time.h:** geração do nonce aleatório.
+- **errno.h:** tratamento e inspeção de códigos de erro do sistema.
+- **limits.h:** definição de limites de tipos numéricos e buffers.
 
 ## Estrutura do projeto
 
@@ -51,6 +53,7 @@ PI-TerminalProject/
 ├── ajuda.c          # Exibição das instruções de uso
 ├── catFunction.c    # Leitura e exibição de arquivos
 ├── cesarcifrar.c    # Criptografia e descriptografia de César
+├── cesararquivo.c   # Criptografia e descriptografia de César em arquivos
 ├── criar.c          # Criação e escrita de arquivos
 ├── limpar.c         # Limpeza da tela do terminal (clear / cls)
 ├── ec.c             # Leitura e impressão de textos
@@ -63,12 +66,13 @@ PI-TerminalProject/
 
 Uma das funcionalidades implementadas é a Cifra de César, um método clássico de criptografia por substituição.
 
-O algoritmo desloca cada letra do texto de acordo com uma chave numérica informada pelo usuário.
+O algoritmo desloca cada letra do texto ou conteúdo de arquivo de acordo com uma chave numérica informada pelo usuário.
 
 O projeto permite:
 
-- Criptografar mensagens utilizando uma chave.
-- Descriptografar mensagens utilizando a chave correspondente.
+- Criptografar mensagens no terminal utilizando uma chave (`cesarcifrar.c`).
+- Descriptografar mensagens no terminal utilizando a chave correspondente (`cesarcifrar.c`).
+- Criptografar arquivos utilizando a Cifra de César (`cesararquivo.c`).
 - Trabalhar com letras maiúsculas e minúsculas.
 - Aceitar chaves negativas.
 
