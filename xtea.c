@@ -8,7 +8,7 @@
 // formato do arquivo: "XTE1" + nonce (8 bytes) + dados cifrados
 
 #define XTEA_RODADAS 32
-#define XTEA_DELTA   0x9E3779B9u
+#define XTEA_DELTA   0x9E3779B9u // para gerar entropia, sem um padrão aparente 
 #define XTEA_MAGIC   "XTE1"   // marca dos arquivos cifrados
 #define XTEA_CHECK   "OK!!"   // usado para ver se a senha esta certa
 #define XTEA_CAMINHO 1024
