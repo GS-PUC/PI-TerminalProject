@@ -1,12 +1,10 @@
 # PI - Terminal Project
 
-Projeto desenvolvido em linguagem C como parte da disciplina de Projeto Integrador (PI) da PUC.
+Projeto desenvolvido em linguagem C como parte da disciplina de Projeto Integrador da Pontifícia Universidade Católica de Campinas (PUC-Campinas).
 
-O objetivo é desenvolver uma aplicação de terminal capaz de executar diferentes operações por meio de comandos digitados pelo usuário, incluindo manipulação de arquivos, leitura de textos e criptografia.
+O objetivo é desenvolver uma aplicação de terminal (CLI) que reúne operações de manipulação de arquivos, leitura de textos e criptografia, acessíveis por meio de comandos digitados pelo usuário.
 
 ## Funcionalidades
-
-O projeto reúne diferentes funcionalidades acessíveis por meio de uma interface de linha de comando (CLI).
 
 ### Comandos disponíveis
 
@@ -14,20 +12,20 @@ O projeto reúne diferentes funcionalidades acessíveis por meio de uma interfac
 |---|---|
 | `help` | Exibe a lista de comandos disponíveis. |
 | `exit` | Encerra a execução do programa. |
-| `ec` | Lê e imprime um texto no terminal. |
-| `create` | Cria um arquivo e permite inserir seu conteúdo. |
-| `cat` | Exibe no terminal o conteúdo de um arquivo. |
+| `ec` | Lê um texto digitado e o imprime no terminal. |
+| `create` | Cria um arquivo `.txt` e permite inserir seu conteúdo. |
+| `cat` | Lê e exibe o conteúdo de um arquivo informado pelo usuário. |
 | `clear` / `cls` | Limpa a tela do terminal. |
 | `caesar-encrypt` | Criptografa um texto utilizando a Cifra de César. |
 | `caesar-decrypt` | Descriptografa um texto utilizando a Cifra de César. |
-| `caesar-encrypt-file` | Criptografa um arquivo com base na Cifra de César. |
-| `caesar-decrypt-file` | Descriptografa um arquivo criptografado através da Cifra de César. |
-| `encrypt` | Criptografa um arquivo com senha utilizando a cifra XTEA. |
-| `decrypt` | Descriptografa um arquivo criptografado pelo `encrypt`. |
+| `caesar-encrypt-file` | Criptografa o conteúdo de um arquivo utilizando a Cifra de César. |
+| `caesar-decrypt-file` | Descriptografa um arquivo cifrado pela Cifra de César. |
+| `encrypt` | Criptografa um arquivo utilizando uma senha e a cifra XTEA. |
+| `decrypt` | Descriptografa um arquivo utilizando a senha correspondente. |
 
-### Funcionalidades planejadas
+### Comandos em desenvolvimento
 
-As seguintes funcionalidades também estão previstas no projeto, mas ainda não possuem implementação completa:
+Os comandos abaixo já estão reconhecidos pelo programa, mas ainda não possuem implementação funcional:
 
 - `register`: cadastro de usuários.
 - `login`: autenticação de usuários.
@@ -36,15 +34,14 @@ As seguintes funcionalidades também estão previstas no projeto, mas ainda não
 
 ## Tecnologias utilizadas
 
-- **Linguagem C:** desenvolvimento da aplicação.
-- **stdio.h:** entrada e saída de dados.
-- **stdlib.h:** funções auxiliares e gerenciamento do programa.
+- **C:** linguagem utilizada no desenvolvimento.
+- **stdio.h:** entrada e saída de dados e manipulação de arquivos.
+- **stdlib.h:** funções auxiliares, alocação de memória e encerramento do programa.
 - **string.h:** manipulação de strings.
-- **ctype.h:** classificação e manipulação de caracteres.
-- **stdint.h:** tipos inteiros de tamanho fixo (usados na XTEA).
-- **time.h:** geração do nonce aleatório.
-- **errno.h:** tratamento e inspeção de códigos de erro do sistema.
-- **limits.h:** definição de limites de tipos numéricos e buffers.
+- **ctype.h:** classificação de caracteres.
+- **stdint.h:** tipos inteiros de tamanho fixo, utilizados na implementação da XTEA.
+- **time.h:** funções relacionadas ao tempo, utilizadas na geração do nonce da XTEA.
+- **errno.h / limits.h:** tratamento de erros e limites numéricos, utilizados nas operações com arquivos.
 
 ## Estrutura do projeto
 
@@ -52,71 +49,98 @@ As seguintes funcionalidades também estão previstas no projeto, mas ainda não
 PI-TerminalProject/
 │
 ├── main.c           # Arquivo principal e gerenciamento dos comandos
-├── ajuda.c          # Exibição das instruções de uso
+├── ajuda.c          # Exibição da lista de comandos
 ├── catFunction.c    # Leitura e exibição de arquivos
-├── cesarcifrar.c    # Criptografia e descriptografia de César
-├── cesararquivo.c   # Criptografia de arquivos com base na Cifra de César
+├── cesarcifrar.c    # Cifra de César para textos
+├── cesararquivo.c   # Cifra de César aplicada a arquivos
 ├── criar.c          # Criação e escrita de arquivos
-├── limpar.c         # Limpeza da tela do terminal (clear / cls)
+├── limpar.c         # Limpeza da tela do terminal
 ├── ec.c             # Leitura e impressão de textos
-├── xtea.c           # Criptografia simétrica XTEA (modo CTR) para arquivos
+├── xtea.c           # Implementação da cifra XTEA
 │
 └── README.md        # Documentação do projeto
 ```
 
-## Criptografia: Cifra de César
+## Criptografia
 
-Uma das funcionalidades implementadas é a Cifra de César, um método clássico de criptografia por substituição.
+### Cifra de César
 
-O algoritmo desloca cada letra do texto ou conteúdo de arquivo de acordo com uma chave numérica informada pelo usuário.
+A Cifra de César é um método clássico de criptografia por substituição, no qual cada letra é deslocada no alfabeto de acordo com uma chave numérica.
 
-O projeto permite:
+A implementação permite:
 
-- Criptografar mensagens no terminal utilizando uma chave (`cesarcifrar.c`).
-- Descriptografar mensagens no terminal utilizando a chave correspondente (`cesarcifrar.c`).
-- Criptografar arquivos utilizando a Cifra de César (`cesararquivo.c`).
-- Trabalhar com letras maiúsculas e minúsculas.
-- Aceitar chaves negativas.
+- Criptografar e descriptografar textos digitados no terminal.
+- Criptografar e descriptografar arquivos.
+- Preservar letras maiúsculas e minúsculas.
+- Aceitar chaves positivas, negativas e superiores a 26.
+- Preservar espaços, pontuação e caracteres que não sejam letras do alfabeto inglês.
 
-## Criptografia simétrica: XTEA
+### XTEA
 
-Os comandos `encrypt` e `decrypt` cifram e decifram arquivos com uma senha, usando a **XTEA**, uma cifra de bloco simétrica (blocos de 64 bits, chave de 128 bits, 32 rodadas) em **modo CTR**.
+A XTEA (eXtended Tiny Encryption Algorithm) é uma cifra de bloco simétrica utilizada nos comandos `encrypt` e `decrypt`.
 
-- Simétrica: a mesma senha cifra e decifra.
-- No modo CTR a XTEA gera uma sequência de bytes que sofre XOR com os dados, então a mesma operação cifra e decifra e não é necessário padding.
-- Um *nonce* aleatório de 8 bytes é gravado no início do arquivo, então o mesmo arquivo cifrado duas vezes com a mesma senha gera resultados diferentes.
-- Um marcador de verificação permite detectar senha incorreta.
-- Formato do arquivo: `"XTE1"` + nonce (8 bytes) + dados cifrados.
-- Limitações (projeto acadêmico): a senha é transformada em chave com um hash simples (FNV-1a) e o nonce usa `rand()`, que não é criptograficamente seguro.
+A implementação utiliza o modo CTR (Counter), com as seguintes características:
 
-## Manipulação de arquivos
+- Blocos de 64 bits.
+- Chave de 128 bits.
+- 32 rodadas de processamento.
+- A mesma senha é utilizada para criptografar e descriptografar.
+- Um nonce de 8 bytes é armazenado no início do arquivo criptografado.
+- Um marcador interno é utilizado para verificar se a senha informada está correta.
 
-O projeto também disponibiliza operações básicas com arquivos:
+**Formato do arquivo criptografado:**
 
-- **Criação:** permite criar um arquivo de texto e inserir conteúdo.
-- **Leitura:** permite informar o caminho de um arquivo e exibir seu conteúdo no terminal.
+```text
+"XTE1" + nonce (8 bytes) + dados cifrados
+```
+
+**Limitações de segurança:** esta implementação possui finalidade acadêmica. A chave é derivada da senha utilizando FNV-1a, e o nonce é gerado com `rand()`. Esses mecanismos não oferecem as garantias criptográficas necessárias para proteger informações sensíveis em aplicações reais.
+
+## Compilação e execução
+
+### Requisitos
+
+- Compilador GCC.
+- Terminal compatível com a execução de programas de linha de comando.
+
+### Windows
+
+Com o GCC instalado e disponível no PATH, abra o terminal na pasta do projeto e execute:
+
+```bash
+gcc -std=c11 -Wall -Wextra main.c -o terminal.exe
+```
+
+Para executar:
+
+```powershell
+.\terminal.exe
+```
+
+### Linux
+
+Na pasta do projeto, execute:
+
+```bash
+gcc -std=c11 -Wall -Wextra main.c -o terminal
+```
+
+Para executar:
+
+```bash
+./terminal
+```
+
+**Observação:** os módulos `.c` são incluídos diretamente pelo `main.c` utilizando `#include`. Por isso, a compilação deve ser feita a partir do `main.c`, sem listar novamente os demais arquivos no comando GCC.
+
+Não é necessário adicionar `-lcrypto` para compilar a versão atualmente publicada, pois ela não utiliza a biblioteca OpenSSL.
 
 ## Desenvolvimento
 
-Este projeto está em desenvolvimento e corresponde a uma entrega acadêmica inicial.
+O projeto reúne conceitos de programação em C, estruturas de controle, manipulação de strings, operações com arquivos e implementação de algoritmos criptográficos.
 
-Embora algumas funcionalidades já estejam implementadas, outras ainda precisam de ajustes, correções e desenvolvimento.
-
-Os próximos passos incluem:
-
-- Finalizar os comandos de autenticação.
-- Corrigir inconsistências entre os comandos e suas respectivas funções.
-- Melhorar o tratamento de erros e entradas do usuário.
-- Aprimorar a organização e a documentação do código.
-
-## Autores
-
-Projeto desenvolvido em grupo como parte da disciplina de Projeto Integrador da PUC.
-
-**Instituição:** Pontifícia Universidade Católica (PUC).
-
-**Repositório:** [GS-PUC/PI-TerminalProject](https://github.com/GS-PUC/PI-TerminalProject)
+As funcionalidades de autenticação estão previstas para desenvolvimento, assim como possíveis melhorias no tratamento de erros e na segurança dos mecanismos de criptografia.
 
 ---
 
-*Projeto acadêmico desenvolvido para aplicar conceitos de programação em C, manipulação de arquivos, algoritmos e desenvolvimento de aplicações de terminal.*
+Projeto acadêmico desenvolvido para a disciplina de Projeto Integrador da PUC-Campinas.
