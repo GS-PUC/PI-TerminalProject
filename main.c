@@ -11,6 +11,7 @@
 #include "limpar.c"
 #include "cesararquivo.c"
 #include "config.c"
+#include "register.c"
 
 int main() {
 
@@ -87,7 +88,7 @@ int main() {
         
         } else if (strcmp(command, "register") == 0) {
 
-            printf("Comando ainda nao implementado.\n");
+            registrar();
 
         } else if (strcmp(command, "login") == 0) {
 
