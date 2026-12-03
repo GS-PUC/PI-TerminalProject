@@ -103,7 +103,7 @@ int main() {
 
         } else if (strcmp(command, "logout") == 0) {
 
-            logout(usuario_logado[]);
+            logout(usuario_logado);
 
         } else if (strcmp(command, "whoami") == 0) {
 
