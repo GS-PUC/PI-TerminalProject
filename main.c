@@ -16,6 +16,7 @@ char usuario_logado[64] = "";
 #include "whoami.c"
 #include "register.c"
 #include "login.c"
+#include "logout.c"
 
 int main() {
 
@@ -102,7 +103,7 @@ int main() {
 
         } else if (strcmp(command, "logout") == 0) {
 
-            printf("Comando ainda nao implementado.\n");
+            logout(usuario_logado[]);
 
         } else if (strcmp(command, "whoami") == 0) {
 
