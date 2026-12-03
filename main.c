@@ -18,7 +18,9 @@ int main() {
     char command[30];
     char input[256];
 
-    verificarConfig();
+    if (verificarConfig() == 0){
+        return EXIT_FAILURE;
+    }
     
     // Loop principal: recebe os comandos e chama suas respectivas funções.
     while (1) {
