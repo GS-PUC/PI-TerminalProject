@@ -13,6 +13,7 @@ char usuario_logado[64] = "";
 #include "limpar.c"
 #include "cesararquivo.c"
 #include "config.c"
+#include "whoami.c"
 #include "register.c"
 #include "login.c"
 
@@ -105,7 +106,7 @@ int main() {
 
         } else if (strcmp(command, "whoami") == 0) {
 
-            printf("Comando ainda nao implementado.\n");
+            whoami();
 
         } else if (strcmp(command, "encrypt") == 0) {
 

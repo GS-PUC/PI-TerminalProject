@@ -37,16 +37,16 @@ void help(void) {
     printf("  Decifra um arquivo de texto cifrado pela Cifra de Cesar.\n\n");
 
     printf("register\n");
-    printf("  [WIP] Realiza o cadastro de um usuario.\n\n");
+    printf("  Realiza o cadastro de um usuario.\n\n");
 
     printf("login\n");
-    printf("  [WIP] Realiza o login de um usuario.\n\n");
+    printf("  Realiza o login de um usuario.\n\n");
 
     printf("logout\n");
     printf("  [WIP] Encerra a sessao do usuario.\n\n");
 
     printf("whoami\n");
-    printf("  [WIP] Exibe o usuario atualmente autenticado.\n\n");
+    printf("  Exibe o usuario atualmente autenticado.\n\n");
 
     printf("encrypt\n");
     printf("  Cifra um arquivo com senha utilizando a cifra XTEA.\n\n");
