@@ -10,12 +10,15 @@
 #include "xtea.c"
 #include "limpar.c"
 #include "cesararquivo.c"
+#include "config.c"
 
 int main() {
 
     char command[30];
     char input[256];
 
+    verificarConfig();
+    
     // Loop principal: recebe os comandos e chama suas respectivas funções.
     while (1) {
 
