@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-void verificarConfig() {
+int verificarConfig(void) {
 
     FILE *arquivo = fopen("userpass.txt", "a");
 
