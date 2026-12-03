@@ -10,4 +10,6 @@ int verificarConfig(void) {
     }
 
     fclose(arquivo);
+
+    return 1;
 }
