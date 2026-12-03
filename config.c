@@ -2,7 +2,7 @@
 
 void verificarConfig(void) {
 
-    FILE *arquivo = fopen("usuarios.txt", "a");
+    FILE *arquivo = fopen("userpass.txt", "a");
 
     if (arquivo == NULL) {
         printf("Erro ao acessar o arquivo de configuracao.\n");
