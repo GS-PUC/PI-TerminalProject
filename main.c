@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+char usuario_logado[64] = "";
+
 #include "cesarcifrar.c"
 #include "criar.c"
 #include "ec.c"
@@ -12,6 +14,7 @@
 #include "cesararquivo.c"
 #include "config.c"
 #include "register.c"
+#include "login.c"
 
 int main() {
 
@@ -94,7 +97,7 @@ int main() {
 
         } else if (strcmp(command, "login") == 0) {
 
-            printf("Comando ainda nao implementado.\n");
+            login();
 
         } else if (strcmp(command, "logout") == 0) {
 
