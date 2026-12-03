@@ -4,7 +4,7 @@
 #include <openssl/rand.h>
 #include <errno.h>
 
-#define ARQUIVO_USUARIOS "usuarios.txt"
+#define ARQUIVO_USUARIOS "userpass.txt"
 
 #define TAM_USUARIO 64
 #define TAM_SENHA 256
