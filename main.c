@@ -51,6 +51,16 @@ int main() {
             continue;
         }
 
+        if (usuario_logado[0] == '\0' &&
+            strcmp(command, "login") != 0 &&
+            strcmp(command, "register") != 0 &&
+            strcmp(command, "help") != 0 &&
+            strcmp(command, "exit") != 0) {
+
+            printf("Voce precisa estar logado para utilizar este comando.\n");
+            continue;
+        }
+        
         // Verifica qual comando foi utilizado.
         if (strcmp(command, "help") == 0) {
 
