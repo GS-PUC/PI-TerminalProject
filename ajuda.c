@@ -43,7 +43,7 @@ void help(void) {
     printf("  Realiza o login de um usuario.\n\n");
 
     printf("logout\n");
-    printf("  [WIP] Encerra a sessao do usuario.\n\n");
+    printf("  Encerra a sessao do usuario.\n\n");
 
     printf("whoami\n");
     printf("  Exibe o usuario atualmente autenticado.\n\n");
