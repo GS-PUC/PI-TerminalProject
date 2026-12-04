@@ -1,146 +1,181 @@
 # PI - Terminal Project
 
-Projeto desenvolvido em linguagem C como parte da disciplina de Projeto Integrador da Pontifícia Universidade Católica de Campinas (PUC-Campinas).
+Projeto desenvolvido em linguagem C como parte da disciplina de Projeto Integrador da Pontifícia Universidade Católica (PUC).
 
-O objetivo é desenvolver uma aplicação de terminal (CLI) que reúne operações de manipulação de arquivos, leitura de textos e criptografia, acessíveis por meio de comandos digitados pelo usuário.
+O PI - Terminal Project é uma aplicação de linha de comando (CLI) que reúne funcionalidades de manipulação de arquivos, criptografia e gerenciamento de usuários. O usuário interage com o programa por meio de comandos digitados diretamente no terminal.
 
 ## Funcionalidades
 
-### Comandos disponíveis
+### 1. Autenticação e gerenciamento de sessão
 
-| Comando | Descrição |
-|---|---|
-| `help` | Exibe a lista de comandos disponíveis. |
-| `exit` | Encerra a execução do programa. |
-| `ec` | Lê um texto digitado e o imprime no terminal. |
-| `create` | Cria um arquivo `.txt` e permite inserir seu conteúdo. |
-| `cat` | Lê e exibe o conteúdo de um arquivo informado pelo usuário. |
-| `clear` / `cls` | Limpa a tela do terminal. |
-| `caesar-encrypt` | Criptografa um texto utilizando a Cifra de César. |
-| `caesar-decrypt` | Descriptografa um texto utilizando a Cifra de César. |
-| `caesar-encrypt-file` | Criptografa o conteúdo de um arquivo utilizando a Cifra de César. |
-| `caesar-decrypt-file` | Descriptografa um arquivo cifrado pela Cifra de César. |
-| `encrypt` | Criptografa um arquivo utilizando uma senha e a cifra XTEA. |
-| `decrypt` | Descriptografa um arquivo utilizando a senha correspondente. |
+O sistema possui cadastro de usuários, autenticação por senha e controle de sessão.
 
-### Comandos em desenvolvimento
+- **Cadastro (`register`):** permite criar uma conta informando nome de usuário e senha. O sistema verifica se o nome já está cadastrado e não aceita campos vazios.
+- **Login (`login`):** verifica as credenciais cadastradas e inicia uma sessão para o usuário autenticado. Não permite iniciar outra sessão enquanto já houver um usuário conectado e limita a quatro tentativas de senha.
+- **Logout (`logout`):** encerra a sessão atual, limpando o nome do usuário armazenado na variável de sessão.
+- **Identificação (`whoami`):** informa qual usuário está conectado ou avisa quando não há sessão ativa.
+- **Controle de acesso:** os comandos de operações do terminal exigem autenticação. Sem login, ficam disponíveis os comandos `register`, `login`, `help`, `clear`, `cls`, `whoami` e `exit`.
 
-Os comandos abaixo já estão reconhecidos pelo programa, mas ainda não possuem implementação funcional:
+As informações dos usuários são armazenadas no arquivo `userpass.txt`, criado automaticamente na inicialização do programa caso ainda não exista. Para cada usuário, o arquivo armazena o nome, um salt e o hash da senha. O salt é gerado com a biblioteca OpenSSL, e o hash é calculado com SHA-256.
 
-- `register`: cadastro de usuários.
-- `login`: autenticação de usuários.
-- `logout`: encerramento da sessão.
-- `whoami`: identificação do usuário autenticado.
+**Observação:** o projeto utiliza SHA-256 com salt para demonstrar o armazenamento de credenciais. Uma aplicação destinada a uso real deve adotar uma função específica para derivação de senhas, como Argon2id, scrypt, bcrypt ou PBKDF2, com parâmetros adequados.
 
-## Tecnologias utilizadas
+### 2. Criptografia
 
-- **C:** linguagem utilizada no desenvolvimento.
-- **stdio.h:** entrada e saída de dados e manipulação de arquivos.
-- **stdlib.h:** funções auxiliares, alocação de memória e encerramento do programa.
-- **string.h:** manipulação de strings.
-- **ctype.h:** classificação de caracteres.
-- **stdint.h:** tipos inteiros de tamanho fixo, utilizados na implementação da XTEA.
-- **time.h:** funções relacionadas ao tempo, utilizadas na geração do nonce da XTEA.
-- **errno.h / limits.h:** tratamento de erros e limites numéricos, utilizados nas operações com arquivos.
+#### Cifra de César
+
+O projeto implementa a cifra de César para textos informados no terminal e para arquivos.
+
+- Criptografa e descriptografa textos usando uma chave numérica.
+- Aceita chaves positivas, negativas ou maiores que 26.
+- Preserva letras maiúsculas e minúsculas.
+- Na operação sobre arquivos, processa os dados em blocos e grava o resultado em um novo arquivo, sem sobrescrever um arquivo de saída existente.
+
+#### XTEA
+
+Os comandos `encrypt` e `decrypt` utilizam a cifra de bloco simétrica XTEA em modo CTR para criptografar e descriptografar arquivos com uma senha.
+
+- A mesma senha é utilizada para criptografar e descriptografar.
+- O modo CTR permite processar arquivos sem necessidade de preenchimento (*padding*).
+- O arquivo criptografado contém a identificação `XTE1`, um nonce de 8 bytes e os dados cifrados.
+- Um marcador de verificação é utilizado para detectar uma senha incorreta.
+
+**Limitação:** esta implementação tem finalidade acadêmica. A derivação da chave utiliza uma função hash simples (FNV-1a), e o nonce é gerado com `rand()`. Esses mecanismos não são adequados para proteger informações sensíveis em aplicações reais.
+
+### 3. Manipulação de arquivos e textos
+
+- **Criação (`create`):** cria um arquivo `.txt` e permite inserir seu conteúdo até que o usuário digite `/fim`. Não sobrescreve um arquivo que já exista.
+- **Leitura (`cat`):** solicita o caminho de um arquivo e exibe seu conteúdo no terminal.
+- **Exibição de texto (`ec`):** lê uma linha digitada pelo usuário e a imprime no terminal.
+- **Limpeza de tela (`clear` ou `cls`):** limpa a tela do terminal, utilizando o comando correspondente ao sistema operacional.
+
+## Comandos disponíveis
+
+| Comando | Descrição | Exige login |
+|---|---|:---:|
+| `help` | Exibe a lista de comandos disponíveis. | Não |
+| `exit` | Encerra o programa. | Não |
+| `register` | Cadastra um novo usuário. | Não |
+| `login` | Autentica um usuário e inicia uma sessão. | Não |
+| `whoami` | Exibe o usuário conectado ou informa que não há sessão ativa. | Não |
+| `clear` / `cls` | Limpa a tela do terminal. | Não |
+| `ec` | Lê um texto e imprime o conteúdo informado. | Sim |
+| `create` | Cria um arquivo de texto e permite inserir conteúdo. | Sim |
+| `cat` | Exibe o conteúdo de um arquivo. | Sim |
+| `logout` | Encerra a sessão do usuário conectado. | Sim |
+| `caesar-encrypt` | Criptografa um texto com a cifra de César. | Sim |
+| `caesar-decrypt` | Descriptografa um texto com a cifra de César. | Sim |
+| `caesar-encrypt-file` | Criptografa um arquivo com a cifra de César. | Sim |
+| `caesar-decrypt-file` | Descriptografa um arquivo com a cifra de César. | Sim |
+| `encrypt` | Criptografa um arquivo com senha utilizando XTEA. | Sim |
+| `decrypt` | Descriptografa um arquivo criptografado pelo comando `encrypt`. | Sim |
+
+Para consultar os comandos durante a execução, digite `help`.
+
+## Tecnologias e bibliotecas
+
+- **Linguagem C (C11):** desenvolvimento da aplicação.
+- **stdio.h:** entrada e saída de dados.
+- **stdlib.h:** funções auxiliares e gerenciamento de recursos.
+- **string.h:** manipulação de strings e memória.
+- **ctype.h:** classificação de caracteres na cifra de César.
+- **stdint.h:** tipos inteiros de tamanho fixo utilizados na implementação XTEA.
+- **time.h:** inicialização da geração do nonce da implementação XTEA.
+- **errno.h / limits.h:** tratamento de erros e limites numéricos em operações com arquivos.
+- **OpenSSL (libcrypto):** geração de salt aleatório, cálculo SHA-256 e comparação de hashes no sistema de autenticação.
+
+## Requisitos
+
+Para compilar e executar o projeto, são necessários:
+
+- Um compilador C compatível com C11, como GCC.
+- OpenSSL instalado, incluindo os arquivos de desenvolvimento e a biblioteca `libcrypto`.
+- Um terminal compatível com o sistema operacional utilizado.
+
+## Compilação e execução
+
+Os arquivos de implementação são incluídos diretamente pela `main.c` por meio de `#include`. Portanto, a compilação deve ser feita a partir de `main.c`, sem passar os arquivos `.c` incluídos como unidades adicionais na mesma linha de compilação.
+
+### Linux
+
+Com GCC e OpenSSL instalados:
+
+```bash
+gcc -std=c11 -Wall -Wextra main.c -o terminal -lcrypto
+./terminal
+```
+
+### Windows (MinGW / MSYS2)
+
+Com GCC e OpenSSL disponíveis no ambiente:
+
+```bash
+gcc -std=c11 -Wall -Wextra main.c -o terminal.exe -lcrypto
+.\terminal.exe
+```
+
+Se o compilador não localizar os arquivos do OpenSSL, informe os diretórios de inclusão e biblioteca com `-I` e `-L`. Exemplo para uma instalação MSYS2 UCRT64:
+
+```powershell
+gcc -std=c11 -Wall -Wextra main.c -o terminal.exe -IC:/msys64/ucrt64/include -LC:/msys64/ucrt64/lib -lcrypto
+.\terminal.exe
+```
+
+Os caminhos devem ser ajustados conforme o local em que o OpenSSL está instalado.
+
+## Arquivo de dados dos usuários
+
+Na inicialização, a função de configuração verifica se o arquivo `userpass.txt` pode ser aberto e o cria caso ainda não exista.
+
+Os registros são armazenados em linhas com três campos separados por ponto e vírgula:
+
+```text
+usuario;salt_em_hexadecimal;hash_em_hexadecimal
+```
+
+Esse arquivo é necessário para manter os cadastros entre execuções. Não o apague se quiser preservar os usuários cadastrados. Ele contém dados relacionados à autenticação e não deve ser compartilhado publicamente.
 
 ## Estrutura do projeto
 
 ```text
 PI-TerminalProject/
 │
-├── main.c           # Arquivo principal e gerenciamento dos comandos
-├── ajuda.c          # Exibição da lista de comandos
-├── catFunction.c    # Leitura e exibição de arquivos
-├── cesarcifrar.c    # Cifra de César para textos
-├── cesararquivo.c   # Cifra de César aplicada a arquivos
-├── criar.c          # Criação e escrita de arquivos
-├── limpar.c         # Limpeza da tela do terminal
-├── ec.c             # Leitura e impressão de textos
-├── xtea.c           # Implementação da cifra XTEA
-│
-└── README.md        # Documentação do projeto
+├── main.c             # Inicialização, loop principal e roteamento dos comandos
+├── config.c           # Verificação e criação do arquivo de dados dos usuários
+├── register.c         # Cadastro de usuários e armazenamento de salt/hash
+├── login.c            # Autenticação e início da sessão
+├── logout.c           # Encerramento da sessão
+├── whoami.c           # Identificação do usuário conectado
+├── ajuda.c            # Exibição da ajuda e dos comandos disponíveis
+├── criar.c            # Criação e escrita de arquivos de texto
+├── catFunction.c      # Leitura e exibição do conteúdo de arquivos
+├── ec.c               # Leitura e impressão de texto no terminal
+├── limpar.c           # Limpeza da tela do terminal
+├── cesarcifrar.c      # Cifra de César aplicada a textos
+├── cesararquivo.c     # Cifra de César aplicada a arquivos
+├── xtea.c             # Criptografia e descriptografia de arquivos com XTEA
+└── README.md          # Documentação do projeto
 ```
 
-## Criptografia
+## Colaboradores
 
-### Cifra de César
+Abaixo estão os integrantes do grupo e os arquivos/funções com os quais contribuíram:
 
-A Cifra de César é um método clássico de criptografia por substituição, no qual cada letra é deslocada no alfabeto de acordo com uma chave numérica.
+| Colaborador | Arquivos / contribuições |
+|---|---|
+| **Gabriel Santise** | `main.c`, `ajuda.c`, `config.c`, `ec.c`, `register.c`, `logout.c` |
+| **João Octavio** | `main.c`, `cat.c`, `login.c` |
+| **Davi di Giacomo** | `main.c`, `criar.c`, `login.c` |
+| **Felipe Checchia** | `main.c`, `ajuda.c`, `cesarcifrar.c`, `cesararquivo.c`, `whoami.c` |
+| **Breno Cauã** | `main.c`, `xtea.c`, `limpar.c` |
 
-A implementação permite:
+## Instituição
 
-- Criptografar e descriptografar textos digitados no terminal.
-- Criptografar e descriptografar arquivos.
-- Preservar letras maiúsculas e minúsculas.
-- Aceitar chaves positivas, negativas e superiores a 26.
-- Preservar espaços, pontuação e caracteres que não sejam letras do alfabeto inglês.
+**Pontifícia Universidade Católica (PUC)**  
+Projeto desenvolvido como parte da disciplina de Projeto Integrador.
 
-### XTEA
-
-A XTEA (eXtended Tiny Encryption Algorithm) é uma cifra de bloco simétrica utilizada nos comandos `encrypt` e `decrypt`.
-
-A implementação utiliza o modo CTR (Counter), com as seguintes características:
-
-- Blocos de 64 bits.
-- Chave de 128 bits.
-- 32 rodadas de processamento.
-- A mesma senha é utilizada para criptografar e descriptografar.
-- Um nonce de 8 bytes é armazenado no início do arquivo criptografado.
-- Um marcador interno é utilizado para verificar se a senha informada está correta.
-
-**Formato do arquivo criptografado:**
-
-```text
-"XTE1" + nonce (8 bytes) + dados cifrados
-```
-
-**Limitações de segurança:** esta implementação possui finalidade acadêmica. A chave é derivada da senha utilizando FNV-1a, e o nonce é gerado com `rand()`. Esses mecanismos não oferecem as garantias criptográficas necessárias para proteger informações sensíveis em aplicações reais.
-
-## Compilação e execução
-
-### Requisitos
-
-- Compilador GCC.
-- Terminal compatível com a execução de programas de linha de comando.
-
-### Windows
-
-Com o GCC instalado e disponível no PATH, abra o terminal na pasta do projeto e execute:
-
-```bash
-gcc -std=c11 -Wall -Wextra main.c -o terminal.exe
-```
-
-Para executar:
-
-```powershell
-.\terminal.exe
-```
-
-### Linux
-
-Na pasta do projeto, execute:
-
-```bash
-gcc -std=c11 -Wall -Wextra main.c -o terminal
-```
-
-Para executar:
-
-```bash
-./terminal
-```
-
-**Observação:** os módulos `.c` são incluídos diretamente pelo `main.c` utilizando `#include`. Por isso, a compilação deve ser feita a partir do `main.c`, sem listar novamente os demais arquivos no comando GCC.
-
-Não é necessário adicionar `-lcrypto` para compilar a versão atualmente publicada, pois ela não utiliza a biblioteca OpenSSL.
-
-## Desenvolvimento
-
-O projeto reúne conceitos de programação em C, estruturas de controle, manipulação de strings, operações com arquivos e implementação de algoritmos criptográficos.
-
-As funcionalidades de autenticação estão previstas para desenvolvimento, assim como possíveis melhorias no tratamento de erros e na segurança dos mecanismos de criptografia.
+**Repositório:** [GS-PUC/PI-TerminalProject](https://github.com/GS-PUC/PI-TerminalProject)
 
 ---
 
-Projeto acadêmico desenvolvido para a disciplina de Projeto Integrador da PUC-Campinas.
+Projeto acadêmico desenvolvido para aplicar conceitos de programação em C, estruturas de controle, manipulação de arquivos, criptografia, autenticação e desenvolvimento de aplicações de terminal.
