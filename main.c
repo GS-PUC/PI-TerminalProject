@@ -60,7 +60,7 @@ int main() {
             strcmp(command, "whoami") != 0 &&
             strcmp(command, "exit") != 0) {
 
-            printf("Voce precisa estar logado para utilizar este comando.\n");
+            printf("Comando Inválido ou Necessário login.\nUse a funcao register e login para se autenticar.\n");
             continue;
         }
         
