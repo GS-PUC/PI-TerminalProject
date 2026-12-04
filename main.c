@@ -55,6 +55,8 @@ int main() {
             strcmp(command, "login") != 0 &&
             strcmp(command, "register") != 0 &&
             strcmp(command, "help") != 0 &&
+            strcmp(command, "clear") != 0 &&
+            strcmp(command, "cls") != 0 &&
             strcmp(command, "exit") != 0) {
 
             printf("Voce precisa estar logado para utilizar este comando.\n");
